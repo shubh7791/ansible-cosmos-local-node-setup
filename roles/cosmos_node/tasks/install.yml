@@ -1,0 +1,32 @@
+---
+- name: Install dependencies
+  apt:
+    name:
+      - curl
+      - git
+      - wget
+      - build-essential
+    state: present
+    update_cache: yes
+
+- name: Install Go
+  shell: |
+    wget https://go.dev/dl/go{{ go_version }}.linux-amd64.tar.gz
+    rm -rf /usr/local/go
+    tar -C /usr/local -xzf go{{ go_version }}.linux-amd64.tar.gz
+  args:
+    creates: /usr/local/go/bin/go
+
+- name: Clone Gaia repo
+  git:
+    repo: https://github.com/cosmos/gaia.git
+    dest: /root/gaia
+    version: v27.1.0
+
+- name: Build Gaia
+  shell: |
+    export PATH=$PATH:/usr/local/go/bin:/root/go/bin
+    cd /root/gaia
+    make install
+  args:
+    creates: /root/go/bin/gaiad

@@ -1,0 +1,7 @@
+---
+- name: Setup Local Cosmos Testnet Node
+  hosts: cosmos_nodes
+  gather_facts: false
+
+  roles:
+    - cosmos_node

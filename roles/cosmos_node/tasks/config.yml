@@ -1,0 +1,39 @@
+---
+# 🔹 Init chain
+- name: Initialize chain
+  shell: |
+    /root/go/bin/gaiad init {{ node_name }} --chain-id {{ chain_id }}
+  args:
+    creates: /root/.gaia/config/genesis.json
+
+# 🔑 Create wallet
+- name: Create wallet
+  shell: |
+    echo "12345678" | {{ home_dir }}/go/bin/gaiad keys add {{ wallet_name }} --keyring-backend test
+  register: wallet_output
+
+# 💰 Add genesis account
+- name: Add genesis account
+  shell: |
+    /root/go/bin/gaiad genesis add-genesis-account {{ wallet_name }} 1000000000{{ denom }} --keyring-backend test
+
+# 🧾 Generate gentx
+- name: Generate gentx
+  shell: |
+    /root/go/bin/gaiad genesis gentx {{ wallet_name }} 500000000{{ denom }} \
+    --chain-id {{ chain_id }} --keyring-backend test
+
+# 📥 Collect gentxs
+- name: Collect gentxs
+  shell: |
+    /root/go/bin/gaiad genesis collect-gentxs
+
+# 🔍 Validate genesis
+- name: Validate genesis
+  shell: |
+    /root/go/bin/gaiad genesis validate-genesis
+
+# 📢 Show wallet output
+- name: Display wallet info
+  debug:
+    var: wallet_output.stdout

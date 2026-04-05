@@ -1,0 +1,11 @@
+#SPDX-License-Identifier: MIT-0
+---
+# defaults file for roles/cosmos_node
+node_name: local-node
+chain_id: localnet-1
+wallet_name: mywallet
+validator_name: myvalidator
+denom: stake
+
+home_dir: /root
+go_version: "1.25.7"
